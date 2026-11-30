@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace Businessradar\Compliance;
 
 use Businessradar\Compliance\ComplianceListResultsResponse\Address;
+use Businessradar\Compliance\ComplianceListResultsResponse\Alias;
+use Businessradar\Compliance\ComplianceListResultsResponse\Country;
+use Businessradar\Compliance\ComplianceListResultsResponse\EntityType;
+use Businessradar\Compliance\ComplianceListResultsResponse\Identifier;
 use Businessradar\Compliance\ComplianceListResultsResponse\Language;
 use Businessradar\Compliance\ComplianceListResultsResponse\PepRelationship;
 use Businessradar\Compliance\ComplianceListResultsResponse\PepTier;
@@ -22,40 +26,52 @@ use Businessradar\Core\Contracts\BaseModel;
  * Compliance entity result.
  *
  * @phpstan-import-type AddressShape from \Businessradar\Compliance\ComplianceListResultsResponse\Address
+ * @phpstan-import-type AliasShape from \Businessradar\Compliance\ComplianceListResultsResponse\Alias
  * @phpstan-import-type ComplianceEntityRetrieveShape from \Businessradar\Compliance\ComplianceEntityRetrieve
+ * @phpstan-import-type IdentifierShape from \Businessradar\Compliance\ComplianceListResultsResponse\Identifier
  * @phpstan-import-type SourceShape from \Businessradar\Compliance\ComplianceListResultsResponse\Source
  * @phpstan-import-type TagShape from \Businessradar\Compliance\ComplianceListResultsResponse\Tag
  *
  * @phpstan-type ComplianceListResultsResponseShape = array{
  *   addresses: list<Address|AddressShape>,
+ *   aliases: list<Alias|AliasShape>|null,
  *   automatedFalsePositiveRating: string|null,
  *   automatedFalsePositiveRatingComments: string|null,
  *   clusterID: string|null,
  *   createdAt: \DateTimeInterface,
+ *   displayTitle: string,
  *   entity: ComplianceEntityRetrieve|ComplianceEntityRetrieveShape,
  *   externalID: string,
+ *   identifiers: list<Identifier|IdentifierShape>|null,
  *   isClusterHead: bool,
  *   name: string,
+ *   pepRoles: list<string>|null,
  *   resultType: ResultType|value-of<ResultType>,
  *   sources: list<Source|SourceShape>,
+ *   structured: mixed,
  *   tags: list<Tag|TagShape>,
+ *   birthDate?: string|null,
+ *   birthPlace?: string|null,
  *   confidence?: float|null,
+ *   country?: null|Country|value-of<Country>,
+ *   entityType?: null|EntityType|value-of<EntityType>,
  *   formattedText?: string|null,
  *   formattedTextEn?: string|null,
  *   formattedTitle?: string|null,
  *   formattedTitleEn?: string|null,
  *   image?: string|null,
  *   language?: null|Language|value-of<Language>,
+ *   nationality?: string|null,
  *   pepRelatedTo?: string|null,
  *   pepRelationship?: null|PepRelationship|value-of<PepRelationship>,
  *   pepTier?: null|PepTier|value-of<PepTier>,
+ *   soeLegalForm?: string|null,
  *   soeOwnershipPercentage?: float|null,
  *   soeParentEntity?: string|null,
  *   soeRelationshipType?: null|SoeRelationshipType|value-of<SoeRelationshipType>,
  *   sourceDate?: \DateTimeInterface|null,
  *   sourceName?: string|null,
  *   sourceType?: null|SourceType|value-of<SourceType>,
- *   structured?: mixed,
  *   text?: string|null,
  *   textEn?: string|null,
  *   title?: string|null,
@@ -72,6 +88,10 @@ final class ComplianceListResultsResponse implements BaseModel
     #[Required(list: Address::class)]
     public array $addresses;
 
+    /** @var list<Alias>|null $aliases */
+    #[Required(list: Alias::class)]
+    public ?array $aliases;
+
     #[Required('automated_false_positive_rating')]
     public ?string $automatedFalsePositiveRating;
 
@@ -87,11 +107,21 @@ final class ComplianceListResultsResponse implements BaseModel
     #[Required('created_at')]
     public \DateTimeInterface $createdAt;
 
+    /**
+     * Listed name for registry hits, headline for news results.
+     */
+    #[Required('display_title')]
+    public string $displayTitle;
+
     #[Required]
     public ComplianceEntityRetrieve $entity;
 
     #[Required('external_id')]
     public string $externalID;
+
+    /** @var list<Identifier>|null $identifiers */
+    #[Required(list: Identifier::class)]
+    public ?array $identifiers;
 
     /**
      * True for the one representative result per similarity group, plus all ungrouped results. `true` gives a condensed, deduplicated reading view, not a complete screening set — use the unfiltered list for screening.
@@ -101,6 +131,10 @@ final class ComplianceListResultsResponse implements BaseModel
 
     #[Required]
     public string $name;
+
+    /** @var list<string>|null $pepRoles */
+    #[Required('pep_roles', list: 'string')]
+    public ?array $pepRoles;
 
     /**
      * * `sanction` - Sanction
@@ -118,12 +152,32 @@ final class ComplianceListResultsResponse implements BaseModel
     #[Required(list: Source::class)]
     public array $sources;
 
+    /**
+     * Deprecated, always null: use the typed result fields and sources[].attributes.
+     */
+    #[Required]
+    public mixed $structured;
+
     /** @var list<Tag> $tags */
     #[Required(list: Tag::class)]
     public array $tags;
 
+    #[Optional('birth_date', nullable: true)]
+    public ?string $birthDate;
+
+    #[Optional('birth_place', nullable: true)]
+    public ?string $birthPlace;
+
     #[Optional(nullable: true)]
     public ?float $confidence;
+
+    /** @var value-of<Country>|null $country */
+    #[Optional(enum: Country::class, nullable: true)]
+    public ?string $country;
+
+    /** @var value-of<EntityType>|null $entityType */
+    #[Optional('entity_type', enum: EntityType::class, nullable: true)]
+    public ?string $entityType;
 
     #[Optional('formatted_text', nullable: true)]
     public ?string $formattedText;
@@ -143,6 +197,9 @@ final class ComplianceListResultsResponse implements BaseModel
     /** @var value-of<Language>|null $language */
     #[Optional(enum: Language::class, nullable: true)]
     public ?string $language;
+
+    #[Optional(nullable: true)]
+    public ?string $nationality;
 
     /**
      * Name of the PEP this person is related to (family / associate only).
@@ -174,6 +231,9 @@ final class ComplianceListResultsResponse implements BaseModel
      */
     #[Optional('pep_tier', enum: PepTier::class, nullable: true)]
     public ?string $pepTier;
+
+    #[Optional('soe_legal_form', nullable: true)]
+    public ?string $soeLegalForm;
 
     /**
      * Percentage of government ownership, when reported.
@@ -221,12 +281,6 @@ final class ComplianceListResultsResponse implements BaseModel
     #[Optional('source_type', enum: SourceType::class)]
     public ?string $sourceType;
 
-    /**
-     * Generic entity_document/v1 payload (enforcement/sanctions listings).
-     */
-    #[Optional]
-    public mixed $structured;
-
     #[Optional(nullable: true)]
     public ?string $text;
 
@@ -249,16 +303,21 @@ final class ComplianceListResultsResponse implements BaseModel
      * ```
      * ComplianceListResultsResponse::with(
      *   addresses: ...,
+     *   aliases: ...,
      *   automatedFalsePositiveRating: ...,
      *   automatedFalsePositiveRatingComments: ...,
      *   clusterID: ...,
      *   createdAt: ...,
+     *   displayTitle: ...,
      *   entity: ...,
      *   externalID: ...,
+     *   identifiers: ...,
      *   isClusterHead: ...,
      *   name: ...,
+     *   pepRoles: ...,
      *   resultType: ...,
      *   sources: ...,
+     *   structured: ...,
      *   tags: ...,
      * )
      * ```
@@ -268,16 +327,21 @@ final class ComplianceListResultsResponse implements BaseModel
      * ```
      * (new ComplianceListResultsResponse)
      *   ->withAddresses(...)
+     *   ->withAliases(...)
      *   ->withAutomatedFalsePositiveRating(...)
      *   ->withAutomatedFalsePositiveRatingComments(...)
      *   ->withClusterID(...)
      *   ->withCreatedAt(...)
+     *   ->withDisplayTitle(...)
      *   ->withEntity(...)
      *   ->withExternalID(...)
+     *   ->withIdentifiers(...)
      *   ->withIsClusterHead(...)
      *   ->withName(...)
+     *   ->withPepRoles(...)
      *   ->withResultType(...)
      *   ->withSources(...)
+     *   ->withStructured(...)
      *   ->withTags(...)
      * ```
      */
@@ -292,10 +356,15 @@ final class ComplianceListResultsResponse implements BaseModel
      * You must use named parameters to construct any parameters with a default value.
      *
      * @param list<Address|AddressShape> $addresses
+     * @param list<Alias|AliasShape>|null $aliases
      * @param ComplianceEntityRetrieve|ComplianceEntityRetrieveShape $entity
+     * @param list<Identifier|IdentifierShape>|null $identifiers
+     * @param list<string>|null $pepRoles
      * @param ResultType|value-of<ResultType> $resultType
      * @param list<Source|SourceShape> $sources
      * @param list<Tag|TagShape> $tags
+     * @param Country|value-of<Country>|null $country
+     * @param EntityType|value-of<EntityType>|null $entityType
      * @param Language|value-of<Language>|null $language
      * @param PepRelationship|value-of<PepRelationship>|null $pepRelationship
      * @param PepTier|value-of<PepTier>|null $pepTier
@@ -304,34 +373,44 @@ final class ComplianceListResultsResponse implements BaseModel
      */
     public static function with(
         array $addresses,
+        ?array $aliases,
         ?string $automatedFalsePositiveRating,
         ?string $automatedFalsePositiveRatingComments,
         ?string $clusterID,
         \DateTimeInterface $createdAt,
+        string $displayTitle,
         ComplianceEntityRetrieve|array $entity,
         string $externalID,
+        ?array $identifiers,
         bool $isClusterHead,
         string $name,
+        ?array $pepRoles,
         ResultType|string $resultType,
         array $sources,
+        mixed $structured,
         array $tags,
+        ?string $birthDate = null,
+        ?string $birthPlace = null,
         ?float $confidence = null,
+        Country|string|null $country = null,
+        EntityType|string|null $entityType = null,
         ?string $formattedText = null,
         ?string $formattedTextEn = null,
         ?string $formattedTitle = null,
         ?string $formattedTitleEn = null,
         ?string $image = null,
         Language|string|null $language = null,
+        ?string $nationality = null,
         ?string $pepRelatedTo = null,
         PepRelationship|string|null $pepRelationship = null,
         PepTier|string|null $pepTier = null,
+        ?string $soeLegalForm = null,
         ?float $soeOwnershipPercentage = null,
         ?string $soeParentEntity = null,
         SoeRelationshipType|string|null $soeRelationshipType = null,
         ?\DateTimeInterface $sourceDate = null,
         ?string $sourceName = null,
         SourceType|string|null $sourceType = null,
-        mixed $structured = null,
         ?string $text = null,
         ?string $textEn = null,
         ?string $title = null,
@@ -341,35 +420,45 @@ final class ComplianceListResultsResponse implements BaseModel
         $self = new self;
 
         $self['addresses'] = $addresses;
+        $self['aliases'] = $aliases;
         $self['automatedFalsePositiveRating'] = $automatedFalsePositiveRating;
         $self['automatedFalsePositiveRatingComments'] = $automatedFalsePositiveRatingComments;
         $self['clusterID'] = $clusterID;
         $self['createdAt'] = $createdAt;
+        $self['displayTitle'] = $displayTitle;
         $self['entity'] = $entity;
         $self['externalID'] = $externalID;
+        $self['identifiers'] = $identifiers;
         $self['isClusterHead'] = $isClusterHead;
         $self['name'] = $name;
+        $self['pepRoles'] = $pepRoles;
         $self['resultType'] = $resultType;
         $self['sources'] = $sources;
+        $self['structured'] = $structured;
         $self['tags'] = $tags;
 
+        null !== $birthDate && $self['birthDate'] = $birthDate;
+        null !== $birthPlace && $self['birthPlace'] = $birthPlace;
         null !== $confidence && $self['confidence'] = $confidence;
+        null !== $country && $self['country'] = $country;
+        null !== $entityType && $self['entityType'] = $entityType;
         null !== $formattedText && $self['formattedText'] = $formattedText;
         null !== $formattedTextEn && $self['formattedTextEn'] = $formattedTextEn;
         null !== $formattedTitle && $self['formattedTitle'] = $formattedTitle;
         null !== $formattedTitleEn && $self['formattedTitleEn'] = $formattedTitleEn;
         null !== $image && $self['image'] = $image;
         null !== $language && $self['language'] = $language;
+        null !== $nationality && $self['nationality'] = $nationality;
         null !== $pepRelatedTo && $self['pepRelatedTo'] = $pepRelatedTo;
         null !== $pepRelationship && $self['pepRelationship'] = $pepRelationship;
         null !== $pepTier && $self['pepTier'] = $pepTier;
+        null !== $soeLegalForm && $self['soeLegalForm'] = $soeLegalForm;
         null !== $soeOwnershipPercentage && $self['soeOwnershipPercentage'] = $soeOwnershipPercentage;
         null !== $soeParentEntity && $self['soeParentEntity'] = $soeParentEntity;
         null !== $soeRelationshipType && $self['soeRelationshipType'] = $soeRelationshipType;
         null !== $sourceDate && $self['sourceDate'] = $sourceDate;
         null !== $sourceName && $self['sourceName'] = $sourceName;
         null !== $sourceType && $self['sourceType'] = $sourceType;
-        null !== $structured && $self['structured'] = $structured;
         null !== $text && $self['text'] = $text;
         null !== $textEn && $self['textEn'] = $textEn;
         null !== $title && $self['title'] = $title;
@@ -386,6 +475,17 @@ final class ComplianceListResultsResponse implements BaseModel
     {
         $self = clone $this;
         $self['addresses'] = $addresses;
+
+        return $self;
+    }
+
+    /**
+     * @param list<Alias|AliasShape>|null $aliases
+     */
+    public function withAliases(?array $aliases): self
+    {
+        $self = clone $this;
+        $self['aliases'] = $aliases;
 
         return $self;
     }
@@ -428,6 +528,17 @@ final class ComplianceListResultsResponse implements BaseModel
     }
 
     /**
+     * Listed name for registry hits, headline for news results.
+     */
+    public function withDisplayTitle(string $displayTitle): self
+    {
+        $self = clone $this;
+        $self['displayTitle'] = $displayTitle;
+
+        return $self;
+    }
+
+    /**
      * @param ComplianceEntityRetrieve|ComplianceEntityRetrieveShape $entity
      */
     public function withEntity(ComplianceEntityRetrieve|array $entity): self
@@ -447,6 +558,17 @@ final class ComplianceListResultsResponse implements BaseModel
     }
 
     /**
+     * @param list<Identifier|IdentifierShape>|null $identifiers
+     */
+    public function withIdentifiers(?array $identifiers): self
+    {
+        $self = clone $this;
+        $self['identifiers'] = $identifiers;
+
+        return $self;
+    }
+
+    /**
      * True for the one representative result per similarity group, plus all ungrouped results. `true` gives a condensed, deduplicated reading view, not a complete screening set — use the unfiltered list for screening.
      */
     public function withIsClusterHead(bool $isClusterHead): self
@@ -461,6 +583,17 @@ final class ComplianceListResultsResponse implements BaseModel
     {
         $self = clone $this;
         $self['name'] = $name;
+
+        return $self;
+    }
+
+    /**
+     * @param list<string>|null $pepRoles
+     */
+    public function withPepRoles(?array $pepRoles): self
+    {
+        $self = clone $this;
+        $self['pepRoles'] = $pepRoles;
 
         return $self;
     }
@@ -494,6 +627,17 @@ final class ComplianceListResultsResponse implements BaseModel
     }
 
     /**
+     * Deprecated, always null: use the typed result fields and sources[].attributes.
+     */
+    public function withStructured(mixed $structured): self
+    {
+        $self = clone $this;
+        $self['structured'] = $structured;
+
+        return $self;
+    }
+
+    /**
      * @param list<Tag|TagShape> $tags
      */
     public function withTags(array $tags): self
@@ -504,10 +648,48 @@ final class ComplianceListResultsResponse implements BaseModel
         return $self;
     }
 
+    public function withBirthDate(?string $birthDate): self
+    {
+        $self = clone $this;
+        $self['birthDate'] = $birthDate;
+
+        return $self;
+    }
+
+    public function withBirthPlace(?string $birthPlace): self
+    {
+        $self = clone $this;
+        $self['birthPlace'] = $birthPlace;
+
+        return $self;
+    }
+
     public function withConfidence(?float $confidence): self
     {
         $self = clone $this;
         $self['confidence'] = $confidence;
+
+        return $self;
+    }
+
+    /**
+     * @param Country|value-of<Country>|null $country
+     */
+    public function withCountry(Country|string|null $country): self
+    {
+        $self = clone $this;
+        $self['country'] = $country;
+
+        return $self;
+    }
+
+    /**
+     * @param EntityType|value-of<EntityType>|null $entityType
+     */
+    public function withEntityType(EntityType|string|null $entityType): self
+    {
+        $self = clone $this;
+        $self['entityType'] = $entityType;
 
         return $self;
     }
@@ -563,6 +745,14 @@ final class ComplianceListResultsResponse implements BaseModel
         return $self;
     }
 
+    public function withNationality(?string $nationality): self
+    {
+        $self = clone $this;
+        $self['nationality'] = $nationality;
+
+        return $self;
+    }
+
     /**
      * Name of the PEP this person is related to (family / associate only).
      */
@@ -606,6 +796,14 @@ final class ComplianceListResultsResponse implements BaseModel
     {
         $self = clone $this;
         $self['pepTier'] = $pepTier;
+
+        return $self;
+    }
+
+    public function withSoeLegalForm(?string $soeLegalForm): self
+    {
+        $self = clone $this;
+        $self['soeLegalForm'] = $soeLegalForm;
 
         return $self;
     }
@@ -680,17 +878,6 @@ final class ComplianceListResultsResponse implements BaseModel
     {
         $self = clone $this;
         $self['sourceType'] = $sourceType;
-
-        return $self;
-    }
-
-    /**
-     * Generic entity_document/v1 payload (enforcement/sanctions listings).
-     */
-    public function withStructured(mixed $structured): self
-    {
-        $self = clone $this;
-        $self['structured'] = $structured;
 
         return $self;
     }

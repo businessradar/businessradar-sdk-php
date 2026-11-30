@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Businessradar\Compliance\ComplianceListResponse;
 
-use Businessradar\Companies\CountryEnum;
+use Businessradar\Compliance\ComplianceListResponse\Company\Country;
 use Businessradar\Core\Attributes\Optional;
 use Businessradar\Core\Attributes\Required;
 use Businessradar\Core\Concerns\SdkModel;
@@ -12,9 +12,7 @@ use Businessradar\Core\Contracts\BaseModel;
 
 /**
  * @phpstan-type CompanyShape = array{
- *   country: CountryEnum|value-of<CountryEnum>,
- *   name: string,
- *   externalID?: string|null,
+ *   country: Country|value-of<Country>, name: string, externalID?: string|null
  * }
  */
 final class Company implements BaseModel
@@ -274,9 +272,9 @@ final class Company implements BaseModel
      * * `ZM` - Zambia
      * * `ZW` - Zimbabwe.
      *
-     * @var value-of<CountryEnum> $country
+     * @var value-of<Country> $country
      */
-    #[Required(enum: CountryEnum::class)]
+    #[Required(enum: Country::class)]
     public string $country;
 
     #[Required]
@@ -309,10 +307,10 @@ final class Company implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country
+     * @param Country|value-of<Country> $country
      */
     public static function with(
-        CountryEnum|string $country,
+        Country|string $country,
         string $name,
         ?string $externalID = null
     ): self {
@@ -578,9 +576,9 @@ final class Company implements BaseModel
      * * `ZM` - Zambia
      * * `ZW` - Zimbabwe.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country
+     * @param Country|value-of<Country> $country
      */
-    public function withCountry(CountryEnum|string $country): self
+    public function withCountry(Country|string $country): self
     {
         $self = clone $this;
         $self['country'] = $country;

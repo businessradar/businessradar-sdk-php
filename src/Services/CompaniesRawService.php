@@ -22,7 +22,6 @@ use Businessradar\Companies\CompanyMatchParams;
 use Businessradar\Companies\CompanyMatchResponse;
 use Businessradar\Companies\CompanyNewFeedbackResponse;
 use Businessradar\Companies\CompanyNewMissingCompanyInvestigationResponse;
-use Businessradar\Companies\CountryEnum;
 use Businessradar\Companies\Registration;
 use Businessradar\Core\Contracts\BaseResponse;
 use Businessradar\Core\Exceptions\APIException;
@@ -270,7 +269,7 @@ final class CompaniesRawService implements CompaniesRawContract
      * endpoint.
      *
      * @param array{
-     *   country: value-of<CountryEnum>,
+     *   country: value-of<CompanyCreateMissingCompanyInvestigationParams\Country>,
      *   legalName: string,
      *   addressNumber?: string|null,
      *   addressPhone?: string|null,

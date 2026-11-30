@@ -14,7 +14,7 @@ use Businessradar\Core\Contracts\BaseModel;
  *
  * @phpstan-type AddressShape = array{
  *   city?: string|null,
- *   country?: null|Country|value-of<Country>,
+ *   country?: null|\Businessradar\Compliance\ComplianceListResultsResponse\Address\Country|value-of<\Businessradar\Compliance\ComplianceListResultsResponse\Address\Country>,
  *   postalCode?: string|null,
  *   street?: string|null,
  * }
@@ -27,8 +27,13 @@ final class Address implements BaseModel
     #[Optional(nullable: true)]
     public ?string $city;
 
-    /** @var value-of<Country>|null $country */
-    #[Optional(enum: Country::class, nullable: true)]
+    /**
+     * @var value-of<Country>|null $country
+     */
+    #[Optional(
+        enum: Country::class,
+        nullable: true,
+    )]
     public ?string $country;
 
     #[Optional('postal_code', nullable: true)]
@@ -76,8 +81,9 @@ final class Address implements BaseModel
     /**
      * @param Country|value-of<Country>|null $country
      */
-    public function withCountry(Country|string|null $country): self
-    {
+    public function withCountry(
+        Country|string|null $country,
+    ): self {
         $self = clone $this;
         $self['country'] = $country;
 
