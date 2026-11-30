@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Businessradar\Companies;
 
+use Businessradar\Companies\CompanyCreateMissingCompanyInvestigationParams\Country;
 use Businessradar\Core\Attributes\Optional;
 use Businessradar\Core\Attributes\Required;
 use Businessradar\Core\Concerns\SdkModel;
@@ -22,7 +23,7 @@ use Businessradar\Core\Contracts\BaseModel;
  * @see Businessradar\Services\CompaniesService::createMissingCompanyInvestigation()
  *
  * @phpstan-type CompanyCreateMissingCompanyInvestigationParamsShape = array{
- *   country: CountryEnum|value-of<CountryEnum>,
+ *   country: Country|value-of<Country>,
  *   legalName: string,
  *   addressNumber?: string|null,
  *   addressPhone?: string|null,
@@ -295,9 +296,9 @@ final class CompanyCreateMissingCompanyInvestigationParams implements BaseModel
      * * `ZM` - Zambia
      * * `ZW` - Zimbabwe.
      *
-     * @var value-of<CountryEnum> $country
+     * @var value-of<Country> $country
      */
-    #[Required(enum: CountryEnum::class)]
+    #[Required(enum: Country::class)]
     public string $country;
 
     /**
@@ -385,10 +386,10 @@ final class CompanyCreateMissingCompanyInvestigationParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country
+     * @param Country|value-of<Country> $country
      */
     public static function with(
-        CountryEnum|string $country,
+        Country|string $country,
         string $legalName,
         ?string $addressNumber = null,
         ?string $addressPhone = null,
@@ -674,9 +675,9 @@ final class CompanyCreateMissingCompanyInvestigationParams implements BaseModel
      * * `ZM` - Zambia
      * * `ZW` - Zimbabwe.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country
+     * @param Country|value-of<Country> $country
      */
-    public function withCountry(CountryEnum|string $country): self
+    public function withCountry(Country|string $country): self
     {
         $self = clone $this;
         $self['country'] = $country;

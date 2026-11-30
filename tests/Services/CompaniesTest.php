@@ -11,7 +11,6 @@ use Businessradar\Companies\CompanyListResponse;
 use Businessradar\Companies\CompanyMatchResponse;
 use Businessradar\Companies\CompanyNewFeedbackResponse;
 use Businessradar\Companies\CompanyNewMissingCompanyInvestigationResponse;
-use Businessradar\Companies\CountryEnum;
 use Businessradar\Companies\Registration;
 use Businessradar\Core\Util;
 use Businessradar\NextKey;
@@ -127,7 +126,7 @@ final class CompaniesTest extends TestCase
         }
 
         $result = $this->client->companies->createMissingCompanyInvestigation(
-            country: CountryEnum::AF,
+            country: 'AF',
             legalName: 'x'
         );
 
@@ -146,7 +145,7 @@ final class CompaniesTest extends TestCase
         }
 
         $result = $this->client->companies->createMissingCompanyInvestigation(
-            country: CountryEnum::AF,
+            country: 'AF',
             legalName: 'x',
             addressNumber: 'address_number',
             addressPhone: 'address_phone',

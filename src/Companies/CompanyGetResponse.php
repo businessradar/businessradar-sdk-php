@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Businessradar\Companies;
 
+use Businessradar\Companies\CompanyGetResponse\Country;
 use Businessradar\Companies\CompanyGetResponse\GlobalUltimateCountry;
 use Businessradar\Companies\CompanyGetResponse\RegistrationNumber;
 use Businessradar\Core\Attributes\Optional;
@@ -25,8 +26,8 @@ use Businessradar\Core\Contracts\BaseModel;
  * @phpstan-import-type RegistrationNumberShape from \Businessradar\Companies\CompanyGetResponse\RegistrationNumber
  *
  * @phpstan-type CompanyGetResponseShape = array{
- *   country: CountryEnum|value-of<CountryEnum>,
- *   dunsNumber: string,
+ *   country: Country|value-of<Country>,
+ *   dunsNumber: string|null,
  *   foundingDate: string,
  *   industryCodes: list<IndustryCode|IndustryCodeShape>,
  *   name: string,
@@ -320,13 +321,13 @@ final class CompanyGetResponse implements BaseModel
      * * `ZM` - Zambia
      * * `ZW` - Zimbabwe.
      *
-     * @var value-of<CountryEnum> $country
+     * @var value-of<Country> $country
      */
-    #[Required(enum: CountryEnum::class)]
+    #[Required(enum: Country::class)]
     public string $country;
 
     #[Required('duns_number')]
-    public string $dunsNumber;
+    public ?string $dunsNumber;
 
     #[Required('founding_date')]
     public string $foundingDate;
@@ -513,7 +514,7 @@ final class CompanyGetResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country
+     * @param Country|value-of<Country> $country
      * @param list<IndustryCode|IndustryCodeShape> $industryCodes
      * @param list<IndustryCode|IndustryCodeShape> $primaryIndustryCodes
      * @param list<RegistrationNumber|RegistrationNumberShape> $registrationNumbers
@@ -521,8 +522,8 @@ final class CompanyGetResponse implements BaseModel
      * @param GlobalUltimateCountry|value-of<GlobalUltimateCountry>|null $globalUltimateCountry
      */
     public static function with(
-        CountryEnum|string $country,
-        string $dunsNumber,
+        Country|string $country,
+        ?string $dunsNumber,
         string $foundingDate,
         array $industryCodes,
         string $name,
@@ -853,9 +854,9 @@ final class CompanyGetResponse implements BaseModel
      * * `ZM` - Zambia
      * * `ZW` - Zimbabwe.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country
+     * @param Country|value-of<Country> $country
      */
-    public function withCountry(CountryEnum|string $country): self
+    public function withCountry(Country|string $country): self
     {
         $self = clone $this;
         $self['country'] = $country;
@@ -863,7 +864,7 @@ final class CompanyGetResponse implements BaseModel
         return $self;
     }
 
-    public function withDunsNumber(string $dunsNumber): self
+    public function withDunsNumber(?string $dunsNumber): self
     {
         $self = clone $this;
         $self['dunsNumber'] = $dunsNumber;

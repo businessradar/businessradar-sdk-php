@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Businessradar\Portfolios\Companies\CompanyListResponse;
 
-use Businessradar\Companies\CountryEnum;
 use Businessradar\Core\Attributes\Optional;
 use Businessradar\Core\Attributes\Required;
 use Businessradar\Core\Concerns\SdkModel;
 use Businessradar\Core\Contracts\BaseModel;
+use Businessradar\Portfolios\Companies\CompanyListResponse\Company\Country;
 
 /**
  * ### Company List.
@@ -17,7 +17,7 @@ use Businessradar\Core\Contracts\BaseModel;
  * and aggregated news/review metrics.
  *
  * @phpstan-type CompanyShape = array{
- *   country: CountryEnum|value-of<CountryEnum>,
+ *   country: Country|value-of<Country>,
  *   name: string,
  *   slug: string,
  *   socialDescription: string|null,
@@ -302,9 +302,9 @@ final class Company implements BaseModel
      * * `ZM` - Zambia
      * * `ZW` - Zimbabwe.
      *
-     * @var value-of<CountryEnum> $country
+     * @var value-of<Country> $country
      */
-    #[Required(enum: CountryEnum::class)]
+    #[Required(enum: Country::class)]
     public string $country;
 
     #[Required]
@@ -437,10 +437,10 @@ final class Company implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country
+     * @param Country|value-of<Country> $country
      */
     public static function with(
-        CountryEnum|string $country,
+        Country|string $country,
         string $name,
         string $slug,
         ?string $socialDescription,
@@ -752,9 +752,9 @@ final class Company implements BaseModel
      * * `ZM` - Zambia
      * * `ZW` - Zimbabwe.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country
+     * @param Country|value-of<Country> $country
      */
-    public function withCountry(CountryEnum|string $country): self
+    public function withCountry(Country|string $country): self
     {
         $self = clone $this;
         $self['country'] = $country;

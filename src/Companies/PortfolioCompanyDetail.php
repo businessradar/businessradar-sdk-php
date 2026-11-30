@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Businessradar\Companies;
 
+use Businessradar\Companies\PortfolioCompanyDetail\Country;
 use Businessradar\Core\Attributes\Required;
 use Businessradar\Core\Concerns\SdkModel;
 use Businessradar\Core\Contracts\BaseModel;
@@ -14,7 +15,7 @@ use Businessradar\Core\Contracts\BaseModel;
  * A lightweight data structure for company identification (UUID, DUNS, Name, Country).
  *
  * @phpstan-type PortfolioCompanyDetailShape = array{
- *   country: CountryEnum|value-of<CountryEnum>,
+ *   country: Country|value-of<Country>,
  *   dunsNumber: string|null,
  *   externalID: string,
  *   name: string,
@@ -277,9 +278,9 @@ final class PortfolioCompanyDetail implements BaseModel
      * * `ZM` - Zambia
      * * `ZW` - Zimbabwe.
      *
-     * @var value-of<CountryEnum> $country
+     * @var value-of<Country> $country
      */
-    #[Required(enum: CountryEnum::class)]
+    #[Required(enum: Country::class)]
     public string $country;
 
     #[Required('duns_number')]
@@ -321,10 +322,10 @@ final class PortfolioCompanyDetail implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country
+     * @param Country|value-of<Country> $country
      */
     public static function with(
-        CountryEnum|string $country,
+        Country|string $country,
         ?string $dunsNumber,
         string $externalID,
         string $name,
@@ -591,9 +592,9 @@ final class PortfolioCompanyDetail implements BaseModel
      * * `ZM` - Zambia
      * * `ZW` - Zimbabwe.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country
+     * @param Country|value-of<Country> $country
      */
-    public function withCountry(CountryEnum|string $country): self
+    public function withCountry(Country|string $country): self
     {
         $self = clone $this;
         $self['country'] = $country;

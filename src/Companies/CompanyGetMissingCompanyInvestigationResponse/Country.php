@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Businessradar\Companies;
+namespace Businessradar\Companies\CompanyGetMissingCompanyInvestigationResponse;
 
 /**
  * * `AF` - Afghanistan
@@ -256,7 +256,7 @@ namespace Businessradar\Companies;
  * * `ZM` - Zambia
  * * `ZW` - Zimbabwe.
  */
-enum CountryEnum: string
+enum Country: string
 {
     case AF = 'AF';
 

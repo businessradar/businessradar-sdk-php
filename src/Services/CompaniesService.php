@@ -15,7 +15,6 @@ use Businessradar\Companies\CompanyListResponse;
 use Businessradar\Companies\CompanyMatchResponse;
 use Businessradar\Companies\CompanyNewFeedbackResponse;
 use Businessradar\Companies\CompanyNewMissingCompanyInvestigationResponse;
-use Businessradar\Companies\CountryEnum;
 use Businessradar\Companies\Registration;
 use Businessradar\Core\Exceptions\APIException;
 use Businessradar\Core\Util;
@@ -279,7 +278,7 @@ final class CompaniesService implements CompaniesContract
      * To check the progress and/or retrieve the final result, you can use the GET
      * endpoint.
      *
-     * @param CountryEnum|value-of<CountryEnum> $country * `AF` - Afghanistan
+     * @param \Businessradar\Companies\CompanyCreateMissingCompanyInvestigationParams\Country|value-of<\Businessradar\Companies\CompanyCreateMissingCompanyInvestigationParams\Country> $country * `AF` - Afghanistan
      * * `AX` - Aland Islands
      * * `AL` - Albania
      * * `DZ` - Algeria
@@ -541,7 +540,7 @@ final class CompaniesService implements CompaniesContract
      * @throws APIException
      */
     public function createMissingCompanyInvestigation(
-        CountryEnum|string $country,
+        \Businessradar\Companies\CompanyCreateMissingCompanyInvestigationParams\Country|string $country,
         string $legalName,
         ?string $addressNumber = null,
         ?string $addressPhone = null,
