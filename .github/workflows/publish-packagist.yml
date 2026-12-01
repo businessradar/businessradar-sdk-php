@@ -1,21 +1,44 @@
-name: Publish Packagist
+name: Verify Packagist release
 on:
   workflow_dispatch:
-
+    inputs:
+      tag:
+        description: Published PHP SDK tag to verify
+        required: true
+        type: string
   release:
     types: [published]
 
-jobs:
-  publish:
-    name: publish
-    runs-on: ubuntu-latest
+permissions:
+  contents: read
 
+jobs:
+  verify:
+    if: github.repository == 'businessradar/businessradar-sdk-php'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event_name == 'release' && github.sha || format('refs/tags/{0}', inputs.tag) }}
+          persist-credentials: false
 
-      - name: Publish to Packagist
-        run: |-
-          curl --fail-with-body -X POST -H 'Content-Type: application/json' "https://packagist.org/api/update-package?username=${PACKAGIST_USERNAME}&apiToken=${PACKAGIST_SAFE_KEY}" -d '{"repository":"https://github.com/businessradar/businessradar-sdk-php"}'
+      # The Packagist push webhook indexes tags asynchronously.
+      - name: Verify the release is available through Composer
         env:
-          PACKAGIST_USERNAME: ${{ secrets.BUSINESS_RADAR_PACKAGIST_USERNAME || secrets.PACKAGIST_USERNAME }}
-          PACKAGIST_SAFE_KEY: ${{ secrets.BUSINESS_RADAR_PACKAGIST_SAFE_KEY || secrets.PACKAGIST_SAFE_KEY }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        shell: bash
+        run: |
+          expected=$(git rev-parse HEAD)
+          package=$(jq -er .name composer.json)
+          cd "$(mktemp -d)"
+          for attempt in {1..15}; do
+            if composer --no-plugins --no-cache --no-interaction show --all "$package" "$TAG" --format=json |
+              jq -e --arg tag "$TAG" --arg sha "$expected" '(.versions | index($tag)) != null and .source.reference == $sha' > /dev/null; then
+              echo "Composer resolves $package $TAG to $expected."
+              exit 0
+            fi
+            if (( attempt < 15 )); then sleep 30; fi
+          done
+          echo "::error::Composer could not resolve $package $TAG to $expected. Check the Packagist push webhook deliveries."
+          exit 1
