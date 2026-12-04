@@ -79,4 +79,18 @@ interface ArticlesRawContract
         string $externalID,
         RequestOptions|array|null $requestOptions = null
     ): BaseResponse;
+
+    /**
+     * @api
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @return BaseResponse<ArticleGetSavedArticleFilterResponse>
+     *
+     * @throws APIException
+     */
+    public function retrieveSavedArticleFilter(
+        string $externalID,
+        RequestOptions|array|null $requestOptions = null
+    ): BaseResponse;
 }

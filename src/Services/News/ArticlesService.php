@@ -243,4 +243,26 @@ final class ArticlesService implements ArticlesContract
 
         return $response->parse();
     }
+
+    /**
+     * @api
+     *
+     * ### Saved Article Filter
+     *
+     * Retrieve a saved article filter of the current profile, including the filters
+     * applied by `saved_article_filter_id` on article search requests.
+     *
+     * @param RequestOpts|null $requestOptions
+     *
+     * @throws APIException
+     */
+    public function retrieveSavedArticleFilter(
+        string $externalID,
+        RequestOptions|array|null $requestOptions = null
+    ): ArticleGetSavedArticleFilterResponse {
+        // @phpstan-ignore-next-line argument.type
+        $response = $this->raw->retrieveSavedArticleFilter($externalID, requestOptions: $requestOptions);
+
+        return $response->parse();
+    }
 }
