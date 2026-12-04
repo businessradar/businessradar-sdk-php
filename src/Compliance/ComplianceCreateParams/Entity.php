@@ -6,6 +6,7 @@ namespace Businessradar\Compliance\ComplianceCreateParams;
 
 use Businessradar\Compliance\ComplianceCreateParams\Entity\Country;
 use Businessradar\Compliance\ComplianceCreateParams\Entity\EntityType;
+use Businessradar\Compliance\ComplianceCreateParams\Entity\Identifier;
 use Businessradar\Core\Attributes\Optional;
 use Businessradar\Core\Attributes\Required;
 use Businessradar\Core\Concerns\SdkModel;
@@ -17,6 +18,8 @@ use Businessradar\Core\Contracts\BaseModel;
  * Represents an entity (individual or organization) to be included in a compliance
  * screening.
  *
+ * @phpstan-import-type IdentifierShape from \Businessradar\Compliance\ComplianceCreateParams\Entity\Identifier
+ *
  * @phpstan-type EntityShape = array{
  *   name: string,
  *   aliases?: list<string>|null,
@@ -24,6 +27,7 @@ use Businessradar\Core\Contracts\BaseModel;
  *   dateOfBirth?: string|null,
  *   entityType?: null|EntityType|value-of<EntityType>,
  *   firstName?: string|null,
+ *   identifiers?: list<Identifier|IdentifierShape>|null,
  *   lastName?: string|null,
  *   middleName?: string|null,
  * }
@@ -322,6 +326,14 @@ final class Entity implements BaseModel
     #[Optional('first_name', nullable: true)]
     public ?string $firstName;
 
+    /**
+     * Identifiers (e.g. IMO, MMSI) for the compliance entity.
+     *
+     * @var list<Identifier>|null $identifiers
+     */
+    #[Optional(list: Identifier::class)]
+    public ?array $identifiers;
+
     #[Optional('last_name', nullable: true)]
     public ?string $lastName;
 
@@ -355,6 +367,7 @@ final class Entity implements BaseModel
      * @param list<string>|null $aliases
      * @param Country|value-of<Country>|null $country
      * @param EntityType|value-of<EntityType>|null $entityType
+     * @param list<Identifier|IdentifierShape>|null $identifiers
      */
     public static function with(
         string $name,
@@ -363,6 +376,7 @@ final class Entity implements BaseModel
         ?string $dateOfBirth = null,
         EntityType|string|null $entityType = null,
         ?string $firstName = null,
+        ?array $identifiers = null,
         ?string $lastName = null,
         ?string $middleName = null,
     ): self {
@@ -375,6 +389,7 @@ final class Entity implements BaseModel
         null !== $dateOfBirth && $self['dateOfBirth'] = $dateOfBirth;
         null !== $entityType && $self['entityType'] = $entityType;
         null !== $firstName && $self['firstName'] = $firstName;
+        null !== $identifiers && $self['identifiers'] = $identifiers;
         null !== $lastName && $self['lastName'] = $lastName;
         null !== $middleName && $self['middleName'] = $middleName;
 
@@ -696,6 +711,19 @@ final class Entity implements BaseModel
     {
         $self = clone $this;
         $self['firstName'] = $firstName;
+
+        return $self;
+    }
+
+    /**
+     * Identifiers (e.g. IMO, MMSI) for the compliance entity.
+     *
+     * @param list<Identifier|IdentifierShape> $identifiers
+     */
+    public function withIdentifiers(array $identifiers): self
+    {
+        $self = clone $this;
+        $self['identifiers'] = $identifiers;
 
         return $self;
     }
