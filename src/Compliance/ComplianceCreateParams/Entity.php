@@ -22,6 +22,8 @@ use Businessradar\Core\Contracts\BaseModel;
  *
  * @phpstan-type EntityShape = array{
  *   name: string,
+ *   addressLocality?: string|null,
+ *   addressRegion?: string|null,
  *   aliases?: list<string>|null,
  *   country?: null|Country|value-of<Country>,
  *   dateOfBirth?: string|null,
@@ -30,6 +32,8 @@ use Businessradar\Core\Contracts\BaseModel;
  *   identifiers?: list<Identifier|IdentifierShape>|null,
  *   lastName?: string|null,
  *   middleName?: string|null,
+ *   postalCode?: string|null,
+ *   streetAddress?: string|null,
  * }
  */
 final class Entity implements BaseModel
@@ -39,6 +43,12 @@ final class Entity implements BaseModel
 
     #[Required]
     public string $name;
+
+    #[Optional('address_locality', nullable: true)]
+    public ?string $addressLocality;
+
+    #[Optional('address_region', nullable: true)]
+    public ?string $addressRegion;
 
     /**
      * Alternative names or aliases for the compliance entity.
@@ -340,6 +350,12 @@ final class Entity implements BaseModel
     #[Optional('middle_name', nullable: true)]
     public ?string $middleName;
 
+    #[Optional('postal_code', nullable: true)]
+    public ?string $postalCode;
+
+    #[Optional('street_address', nullable: true)]
+    public ?string $streetAddress;
+
     /**
      * `new Entity()` is missing required properties by the API.
      *
@@ -371,6 +387,8 @@ final class Entity implements BaseModel
      */
     public static function with(
         string $name,
+        ?string $addressLocality = null,
+        ?string $addressRegion = null,
         ?array $aliases = null,
         Country|string|null $country = null,
         ?string $dateOfBirth = null,
@@ -379,11 +397,15 @@ final class Entity implements BaseModel
         ?array $identifiers = null,
         ?string $lastName = null,
         ?string $middleName = null,
+        ?string $postalCode = null,
+        ?string $streetAddress = null,
     ): self {
         $self = new self;
 
         $self['name'] = $name;
 
+        null !== $addressLocality && $self['addressLocality'] = $addressLocality;
+        null !== $addressRegion && $self['addressRegion'] = $addressRegion;
         null !== $aliases && $self['aliases'] = $aliases;
         null !== $country && $self['country'] = $country;
         null !== $dateOfBirth && $self['dateOfBirth'] = $dateOfBirth;
@@ -392,6 +414,8 @@ final class Entity implements BaseModel
         null !== $identifiers && $self['identifiers'] = $identifiers;
         null !== $lastName && $self['lastName'] = $lastName;
         null !== $middleName && $self['middleName'] = $middleName;
+        null !== $postalCode && $self['postalCode'] = $postalCode;
+        null !== $streetAddress && $self['streetAddress'] = $streetAddress;
 
         return $self;
     }
@@ -400,6 +424,22 @@ final class Entity implements BaseModel
     {
         $self = clone $this;
         $self['name'] = $name;
+
+        return $self;
+    }
+
+    public function withAddressLocality(?string $addressLocality): self
+    {
+        $self = clone $this;
+        $self['addressLocality'] = $addressLocality;
+
+        return $self;
+    }
+
+    public function withAddressRegion(?string $addressRegion): self
+    {
+        $self = clone $this;
+        $self['addressRegion'] = $addressRegion;
 
         return $self;
     }
@@ -740,6 +780,22 @@ final class Entity implements BaseModel
     {
         $self = clone $this;
         $self['middleName'] = $middleName;
+
+        return $self;
+    }
+
+    public function withPostalCode(?string $postalCode): self
+    {
+        $self = clone $this;
+        $self['postalCode'] = $postalCode;
+
+        return $self;
+    }
+
+    public function withStreetAddress(?string $streetAddress): self
+    {
+        $self = clone $this;
+        $self['streetAddress'] = $streetAddress;
 
         return $self;
     }

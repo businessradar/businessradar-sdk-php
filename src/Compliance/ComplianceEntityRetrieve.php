@@ -30,6 +30,8 @@ use Businessradar\Core\Contracts\BaseModel;
  *   name: string,
  *   sanctionMonitoringEnabled: bool,
  *   ubo: null|Ubo|UboShape,
+ *   addressLocality?: string|null,
+ *   addressRegion?: string|null,
  *   country?: string|null,
  *   dateOfBirth?: string|null,
  *   firstName?: string|null,
@@ -37,7 +39,9 @@ use Businessradar\Core\Contracts\BaseModel;
  *   lastName?: string|null,
  *   middleName?: string|null,
  *   placeOfBirth?: string|null,
+ *   postalCode?: string|null,
  *   status?: null|Status|value-of<Status>,
+ *   streetAddress?: string|null,
  * }
  */
 final class ComplianceEntityRetrieve implements BaseModel
@@ -87,6 +91,12 @@ final class ComplianceEntityRetrieve implements BaseModel
     #[Required]
     public ?Ubo $ubo;
 
+    #[Optional('address_locality', nullable: true)]
+    public ?string $addressLocality;
+
+    #[Optional('address_region', nullable: true)]
+    public ?string $addressRegion;
+
     #[Optional(nullable: true)]
     public ?string $country;
 
@@ -109,6 +119,9 @@ final class ComplianceEntityRetrieve implements BaseModel
     #[Optional('place_of_birth', nullable: true)]
     public ?string $placeOfBirth;
 
+    #[Optional('postal_code', nullable: true)]
+    public ?string $postalCode;
+
     /**
      * * `on_hold` - On Hold
      * * `queued` - Queued
@@ -121,6 +134,9 @@ final class ComplianceEntityRetrieve implements BaseModel
      */
     #[Optional(enum: Status::class)]
     public ?string $status;
+
+    #[Optional('street_address', nullable: true)]
+    public ?string $streetAddress;
 
     /**
      * `new ComplianceEntityRetrieve()` is missing required properties by the API.
@@ -186,6 +202,8 @@ final class ComplianceEntityRetrieve implements BaseModel
         string $name,
         bool $sanctionMonitoringEnabled,
         Ubo|array|null $ubo,
+        ?string $addressLocality = null,
+        ?string $addressRegion = null,
         ?string $country = null,
         ?string $dateOfBirth = null,
         ?string $firstName = null,
@@ -193,7 +211,9 @@ final class ComplianceEntityRetrieve implements BaseModel
         ?string $lastName = null,
         ?string $middleName = null,
         ?string $placeOfBirth = null,
+        ?string $postalCode = null,
         Status|string|null $status = null,
+        ?string $streetAddress = null,
     ): self {
         $self = new self;
 
@@ -208,6 +228,8 @@ final class ComplianceEntityRetrieve implements BaseModel
         $self['sanctionMonitoringEnabled'] = $sanctionMonitoringEnabled;
         $self['ubo'] = $ubo;
 
+        null !== $addressLocality && $self['addressLocality'] = $addressLocality;
+        null !== $addressRegion && $self['addressRegion'] = $addressRegion;
         null !== $country && $self['country'] = $country;
         null !== $dateOfBirth && $self['dateOfBirth'] = $dateOfBirth;
         null !== $firstName && $self['firstName'] = $firstName;
@@ -215,7 +237,9 @@ final class ComplianceEntityRetrieve implements BaseModel
         null !== $lastName && $self['lastName'] = $lastName;
         null !== $middleName && $self['middleName'] = $middleName;
         null !== $placeOfBirth && $self['placeOfBirth'] = $placeOfBirth;
+        null !== $postalCode && $self['postalCode'] = $postalCode;
         null !== $status && $self['status'] = $status;
+        null !== $streetAddress && $self['streetAddress'] = $streetAddress;
 
         return $self;
     }
@@ -323,6 +347,22 @@ final class ComplianceEntityRetrieve implements BaseModel
         return $self;
     }
 
+    public function withAddressLocality(?string $addressLocality): self
+    {
+        $self = clone $this;
+        $self['addressLocality'] = $addressLocality;
+
+        return $self;
+    }
+
+    public function withAddressRegion(?string $addressRegion): self
+    {
+        $self = clone $this;
+        $self['addressRegion'] = $addressRegion;
+
+        return $self;
+    }
+
     public function withCountry(?string $country): self
     {
         $self = clone $this;
@@ -382,6 +422,14 @@ final class ComplianceEntityRetrieve implements BaseModel
         return $self;
     }
 
+    public function withPostalCode(?string $postalCode): self
+    {
+        $self = clone $this;
+        $self['postalCode'] = $postalCode;
+
+        return $self;
+    }
+
     /**
      * * `on_hold` - On Hold
      * * `queued` - Queued
@@ -396,6 +444,14 @@ final class ComplianceEntityRetrieve implements BaseModel
     {
         $self = clone $this;
         $self['status'] = $status;
+
+        return $self;
+    }
+
+    public function withStreetAddress(?string $streetAddress): self
+    {
+        $self = clone $this;
+        $self['streetAddress'] = $streetAddress;
 
         return $self;
     }
