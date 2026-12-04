@@ -7,6 +7,7 @@ namespace Businessradar\Compliance;
 use Businessradar\Compliance\ComplianceEntityRetrieve\Director;
 use Businessradar\Compliance\ComplianceEntityRetrieve\EntityType;
 use Businessradar\Compliance\ComplianceEntityRetrieve\Gender;
+use Businessradar\Compliance\ComplianceEntityRetrieve\Identifier;
 use Businessradar\Compliance\ComplianceEntityRetrieve\Status;
 use Businessradar\Core\Attributes\Optional;
 use Businessradar\Core\Attributes\Required;
@@ -15,6 +16,7 @@ use Businessradar\Core\Contracts\BaseModel;
 
 /**
  * @phpstan-import-type DirectorShape from \Businessradar\Compliance\ComplianceEntityRetrieve\Director
+ * @phpstan-import-type IdentifierShape from \Businessradar\Compliance\ComplianceEntityRetrieve\Identifier
  * @phpstan-import-type UboShape from \Businessradar\Compliance\Ubo
  *
  * @phpstan-type ComplianceEntityRetrieveShape = array{
@@ -24,12 +26,17 @@ use Businessradar\Core\Contracts\BaseModel;
  *   entityRole: string,
  *   entityType: EntityType|value-of<EntityType>,
  *   externalID: string,
+ *   identifiers: list<Identifier|IdentifierShape>,
  *   name: string,
  *   sanctionMonitoringEnabled: bool,
  *   ubo: null|Ubo|UboShape,
  *   country?: string|null,
  *   dateOfBirth?: string|null,
+ *   firstName?: string|null,
  *   gender?: null|Gender|value-of<Gender>,
+ *   lastName?: string|null,
+ *   middleName?: string|null,
+ *   placeOfBirth?: string|null,
  *   status?: null|Status|value-of<Status>,
  * }
  */
@@ -67,6 +74,10 @@ final class ComplianceEntityRetrieve implements BaseModel
     #[Required('external_id')]
     public string $externalID;
 
+    /** @var list<Identifier> $identifiers */
+    #[Required(list: Identifier::class)]
+    public array $identifiers;
+
     #[Required]
     public string $name;
 
@@ -82,9 +93,21 @@ final class ComplianceEntityRetrieve implements BaseModel
     #[Optional('date_of_birth', nullable: true)]
     public ?string $dateOfBirth;
 
+    #[Optional('first_name', nullable: true)]
+    public ?string $firstName;
+
     /** @var value-of<Gender>|null $gender */
     #[Optional(enum: Gender::class, nullable: true)]
     public ?string $gender;
+
+    #[Optional('last_name', nullable: true)]
+    public ?string $lastName;
+
+    #[Optional('middle_name', nullable: true)]
+    public ?string $middleName;
+
+    #[Optional('place_of_birth', nullable: true)]
+    public ?string $placeOfBirth;
 
     /**
      * * `on_hold` - On Hold
@@ -111,6 +134,7 @@ final class ComplianceEntityRetrieve implements BaseModel
      *   entityRole: ...,
      *   entityType: ...,
      *   externalID: ...,
+     *   identifiers: ...,
      *   name: ...,
      *   sanctionMonitoringEnabled: ...,
      *   ubo: ...,
@@ -127,6 +151,7 @@ final class ComplianceEntityRetrieve implements BaseModel
      *   ->withEntityRole(...)
      *   ->withEntityType(...)
      *   ->withExternalID(...)
+     *   ->withIdentifiers(...)
      *   ->withName(...)
      *   ->withSanctionMonitoringEnabled(...)
      *   ->withUbo(...)
@@ -145,6 +170,7 @@ final class ComplianceEntityRetrieve implements BaseModel
      * @param list<string> $aliases
      * @param Director|DirectorShape|null $director
      * @param EntityType|value-of<EntityType> $entityType
+     * @param list<Identifier|IdentifierShape> $identifiers
      * @param Ubo|UboShape|null $ubo
      * @param Gender|value-of<Gender>|null $gender
      * @param Status|value-of<Status>|null $status
@@ -156,12 +182,17 @@ final class ComplianceEntityRetrieve implements BaseModel
         string $entityRole,
         EntityType|string $entityType,
         string $externalID,
+        array $identifiers,
         string $name,
         bool $sanctionMonitoringEnabled,
         Ubo|array|null $ubo,
         ?string $country = null,
         ?string $dateOfBirth = null,
+        ?string $firstName = null,
         Gender|string|null $gender = null,
+        ?string $lastName = null,
+        ?string $middleName = null,
+        ?string $placeOfBirth = null,
         Status|string|null $status = null,
     ): self {
         $self = new self;
@@ -172,13 +203,18 @@ final class ComplianceEntityRetrieve implements BaseModel
         $self['entityRole'] = $entityRole;
         $self['entityType'] = $entityType;
         $self['externalID'] = $externalID;
+        $self['identifiers'] = $identifiers;
         $self['name'] = $name;
         $self['sanctionMonitoringEnabled'] = $sanctionMonitoringEnabled;
         $self['ubo'] = $ubo;
 
         null !== $country && $self['country'] = $country;
         null !== $dateOfBirth && $self['dateOfBirth'] = $dateOfBirth;
+        null !== $firstName && $self['firstName'] = $firstName;
         null !== $gender && $self['gender'] = $gender;
+        null !== $lastName && $self['lastName'] = $lastName;
+        null !== $middleName && $self['middleName'] = $middleName;
+        null !== $placeOfBirth && $self['placeOfBirth'] = $placeOfBirth;
         null !== $status && $self['status'] = $status;
 
         return $self;
@@ -248,6 +284,17 @@ final class ComplianceEntityRetrieve implements BaseModel
         return $self;
     }
 
+    /**
+     * @param list<Identifier|IdentifierShape> $identifiers
+     */
+    public function withIdentifiers(array $identifiers): self
+    {
+        $self = clone $this;
+        $self['identifiers'] = $identifiers;
+
+        return $self;
+    }
+
     public function withName(string $name): self
     {
         $self = clone $this;
@@ -292,6 +339,14 @@ final class ComplianceEntityRetrieve implements BaseModel
         return $self;
     }
 
+    public function withFirstName(?string $firstName): self
+    {
+        $self = clone $this;
+        $self['firstName'] = $firstName;
+
+        return $self;
+    }
+
     /**
      * @param Gender|value-of<Gender>|null $gender
      */
@@ -299,6 +354,30 @@ final class ComplianceEntityRetrieve implements BaseModel
     {
         $self = clone $this;
         $self['gender'] = $gender;
+
+        return $self;
+    }
+
+    public function withLastName(?string $lastName): self
+    {
+        $self = clone $this;
+        $self['lastName'] = $lastName;
+
+        return $self;
+    }
+
+    public function withMiddleName(?string $middleName): self
+    {
+        $self = clone $this;
+        $self['middleName'] = $middleName;
+
+        return $self;
+    }
+
+    public function withPlaceOfBirth(?string $placeOfBirth): self
+    {
+        $self = clone $this;
+        $self['placeOfBirth'] = $placeOfBirth;
 
         return $self;
     }
