@@ -71,20 +71,6 @@ interface ArticlesRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<list<mixed>>
-     *
-     * @throws APIException
-     */
-    public function retrieveRelated(
-        string $articleID,
-        RequestOptions|array|null $requestOptions = null
-    ): BaseResponse;
-
-    /**
-     * @api
-     *
-     * @param RequestOpts|null $requestOptions
-     *
      * @return BaseResponse<ArticleGetSavedArticleFilterResponse>
      *
      * @throws APIException
