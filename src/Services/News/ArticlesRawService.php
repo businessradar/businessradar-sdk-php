@@ -6,13 +6,11 @@ namespace Businessradar\Services\News;
 
 use Businessradar\Client;
 use Businessradar\Core\Contracts\BaseResponse;
-use Businessradar\Core\Conversion\ListOf;
 use Businessradar\Core\Exceptions\APIException;
 use Businessradar\Core\Util;
 use Businessradar\News\Articles\Article;
 use Businessradar\News\Articles\ArticleCreateFeedbackParams;
 use Businessradar\News\Articles\ArticleCreateFeedbackParams\FeedbackType;
-use Businessradar\News\Articles\ArticleGetRelatedResponseItem;
 use Businessradar\News\Articles\ArticleGetSavedArticleFilterResponse;
 use Businessradar\News\Articles\ArticleListParams;
 use Businessradar\News\Articles\ArticleListParams\Sorting;
@@ -198,33 +196,6 @@ final class ArticlesRawService implements ArticlesRawContract
             options: $options,
             convert: ArticleListSavedArticleFiltersResponse::class,
             page: NextKey::class,
-        );
-    }
-
-    /**
-     * @api
-     *
-     * ### Find Related Articles
-     *
-     * Retrieve a list of articles that are semantically similar to the specified article,
-     * ranked by similarity distance.
-     *
-     * @param RequestOpts|null $requestOptions
-     *
-     * @return BaseResponse<list<mixed>>
-     *
-     * @throws APIException
-     */
-    public function retrieveRelated(
-        string $articleID,
-        RequestOptions|array|null $requestOptions = null
-    ): BaseResponse {
-        // @phpstan-ignore-next-line return.type
-        return $this->client->request(
-            method: 'get',
-            path: ['ext/v3/articles/%1$s/related/', $articleID],
-            options: $requestOptions,
-            convert: new ListOf(ArticleGetRelatedResponseItem::class),
         );
     }
 

@@ -117,20 +117,6 @@ interface ArticlesContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return list<mixed>
-     *
-     * @throws APIException
-     */
-    public function retrieveRelated(
-        string $articleID,
-        RequestOptions|array|null $requestOptions = null
-    ): array;
-
-    /**
-     * @api
-     *
-     * @param RequestOpts|null $requestOptions
-     *
      * @throws APIException
      */
     public function retrieveSavedArticleFilter(

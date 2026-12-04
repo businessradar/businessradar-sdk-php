@@ -71,12 +71,12 @@ interface ArticlesRawContract
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<list<mixed>>
+     * @return BaseResponse<ArticleGetSavedArticleFilterResponse>
      *
      * @throws APIException
      */
-    public function retrieveRelated(
-        string $articleID,
+    public function retrieveSavedArticleFilter(
+        string $externalID,
         RequestOptions|array|null $requestOptions = null
     ): BaseResponse;
 

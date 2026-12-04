@@ -225,23 +225,21 @@ final class ArticlesService implements ArticlesContract
     /**
      * @api
      *
-     * ### Find Related Articles
+     * ### Saved Article Filter
      *
-     * Retrieve a list of articles that are semantically similar to the specified article,
-     * ranked by similarity distance.
+     * Retrieve a saved article filter of the current profile, including the filters
+     * applied by `saved_article_filter_id` on article search requests.
      *
      * @param RequestOpts|null $requestOptions
      *
-     * @return list<mixed>
-     *
      * @throws APIException
      */
-    public function retrieveRelated(
-        string $articleID,
+    public function retrieveSavedArticleFilter(
+        string $externalID,
         RequestOptions|array|null $requestOptions = null
-    ): array {
+    ): ArticleGetSavedArticleFilterResponse {
         // @phpstan-ignore-next-line argument.type
-        $response = $this->raw->retrieveRelated($articleID, requestOptions: $requestOptions);
+        $response = $this->raw->retrieveSavedArticleFilter($externalID, requestOptions: $requestOptions);
 
         return $response->parse();
     }
