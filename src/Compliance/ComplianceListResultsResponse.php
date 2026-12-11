@@ -44,6 +44,7 @@ use Businessradar\Core\Contracts\BaseModel;
  *   externalID: string,
  *   identifiers: list<Identifier|IdentifierShape>|null,
  *   isClusterHead: bool,
+ *   matchedKeyword: string|null,
  *   name: string,
  *   pepRoles: list<string>|null,
  *   resultType: ResultType|value-of<ResultType>,
@@ -128,6 +129,12 @@ final class ComplianceListResultsResponse implements BaseModel
      */
     #[Required('is_cluster_head')]
     public bool $isClusterHead;
+
+    /**
+     * Adverse media keyword this hit was found on (lowercase): the first keyword the compliance API highlighted in the title, else the snippet. Null for non-adverse-media results and for hits without a highlighted keyword (e.g. enforcement and ICIJ sources).
+     */
+    #[Required('matched_keyword')]
+    public ?string $matchedKeyword;
 
     #[Required]
     public string $name;
@@ -313,6 +320,7 @@ final class ComplianceListResultsResponse implements BaseModel
      *   externalID: ...,
      *   identifiers: ...,
      *   isClusterHead: ...,
+     *   matchedKeyword: ...,
      *   name: ...,
      *   pepRoles: ...,
      *   resultType: ...,
@@ -337,6 +345,7 @@ final class ComplianceListResultsResponse implements BaseModel
      *   ->withExternalID(...)
      *   ->withIdentifiers(...)
      *   ->withIsClusterHead(...)
+     *   ->withMatchedKeyword(...)
      *   ->withName(...)
      *   ->withPepRoles(...)
      *   ->withResultType(...)
@@ -383,6 +392,7 @@ final class ComplianceListResultsResponse implements BaseModel
         string $externalID,
         ?array $identifiers,
         bool $isClusterHead,
+        ?string $matchedKeyword,
         string $name,
         ?array $pepRoles,
         ResultType|string $resultType,
@@ -430,6 +440,7 @@ final class ComplianceListResultsResponse implements BaseModel
         $self['externalID'] = $externalID;
         $self['identifiers'] = $identifiers;
         $self['isClusterHead'] = $isClusterHead;
+        $self['matchedKeyword'] = $matchedKeyword;
         $self['name'] = $name;
         $self['pepRoles'] = $pepRoles;
         $self['resultType'] = $resultType;
@@ -575,6 +586,17 @@ final class ComplianceListResultsResponse implements BaseModel
     {
         $self = clone $this;
         $self['isClusterHead'] = $isClusterHead;
+
+        return $self;
+    }
+
+    /**
+     * Adverse media keyword this hit was found on (lowercase): the first keyword the compliance API highlighted in the title, else the snippet. Null for non-adverse-media results and for hits without a highlighted keyword (e.g. enforcement and ICIJ sources).
+     */
+    public function withMatchedKeyword(?string $matchedKeyword): self
+    {
+        $self = clone $this;
+        $self['matchedKeyword'] = $matchedKeyword;
 
         return $self;
     }
