@@ -57,10 +57,10 @@ final class ExportTest extends TestCase
             filters: [
                 'categories' => ['182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e'],
                 'companies' => ['182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e'],
+                'companyIDs' => ['xxxxxxxx'],
                 'countries' => ['xx'],
                 'disableCompanyArticleDeduplication' => true,
-                'dunsNumbers' => ['xxxxxxxx'],
-                'globalUltimates' => ['xxxxxxxx'],
+                'globalUltimateIDs' => ['xxxxxxxx'],
                 'includeClusteredArticles' => true,
                 'industries' => ['x'],
                 'isMaterial' => true,

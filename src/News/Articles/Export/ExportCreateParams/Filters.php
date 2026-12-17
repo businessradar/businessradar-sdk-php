@@ -18,10 +18,10 @@ use Businessradar\News\Articles\Export\ExportCreateParams\Filters\MediaType;
  * @phpstan-type FiltersShape = array{
  *   categories?: list<string>|null,
  *   companies?: list<string>|null,
+ *   companyIDs?: list<string>|null,
  *   countries?: list<string>|null,
  *   disableCompanyArticleDeduplication?: bool|null,
- *   dunsNumbers?: list<string>|null,
- *   globalUltimates?: list<string>|null,
+ *   globalUltimateIDs?: list<string>|null,
  *   includeClusteredArticles?: bool|null,
  *   industries?: list<string>|null,
  *   isMaterial?: bool|null,
@@ -51,6 +51,10 @@ final class Filters implements BaseModel
     #[Optional(list: 'string', nullable: true)]
     public ?array $companies;
 
+    /** @var list<string>|null $companyIDs */
+    #[Optional('company_ids', list: 'string', nullable: true)]
+    public ?array $companyIDs;
+
     /** @var list<string>|null $countries */
     #[Optional(list: 'string', nullable: true)]
     public ?array $countries;
@@ -58,13 +62,9 @@ final class Filters implements BaseModel
     #[Optional('disable_company_article_deduplication')]
     public ?bool $disableCompanyArticleDeduplication;
 
-    /** @var list<string>|null $dunsNumbers */
-    #[Optional('duns_numbers', list: 'string', nullable: true)]
-    public ?array $dunsNumbers;
-
-    /** @var list<string>|null $globalUltimates */
-    #[Optional('global_ultimates', list: 'string', nullable: true)]
-    public ?array $globalUltimates;
+    /** @var list<string>|null $globalUltimateIDs */
+    #[Optional('global_ultimate_ids', list: 'string', nullable: true)]
+    public ?array $globalUltimateIDs;
 
     #[Optional('include_clustered_articles')]
     public ?bool $includeClusteredArticles;
@@ -125,9 +125,9 @@ final class Filters implements BaseModel
      *
      * @param list<string>|null $categories
      * @param list<string>|null $companies
+     * @param list<string>|null $companyIDs
      * @param list<string>|null $countries
-     * @param list<string>|null $dunsNumbers
-     * @param list<string>|null $globalUltimates
+     * @param list<string>|null $globalUltimateIDs
      * @param list<string>|null $industries
      * @param list<string>|null $languages
      * @param MediaType|value-of<MediaType>|null $mediaType
@@ -137,10 +137,10 @@ final class Filters implements BaseModel
     public static function with(
         ?array $categories = null,
         ?array $companies = null,
+        ?array $companyIDs = null,
         ?array $countries = null,
         ?bool $disableCompanyArticleDeduplication = null,
-        ?array $dunsNumbers = null,
-        ?array $globalUltimates = null,
+        ?array $globalUltimateIDs = null,
         ?bool $includeClusteredArticles = null,
         ?array $industries = null,
         ?bool $isMaterial = null,
@@ -160,10 +160,10 @@ final class Filters implements BaseModel
 
         null !== $categories && $self['categories'] = $categories;
         null !== $companies && $self['companies'] = $companies;
+        null !== $companyIDs && $self['companyIDs'] = $companyIDs;
         null !== $countries && $self['countries'] = $countries;
         null !== $disableCompanyArticleDeduplication && $self['disableCompanyArticleDeduplication'] = $disableCompanyArticleDeduplication;
-        null !== $dunsNumbers && $self['dunsNumbers'] = $dunsNumbers;
-        null !== $globalUltimates && $self['globalUltimates'] = $globalUltimates;
+        null !== $globalUltimateIDs && $self['globalUltimateIDs'] = $globalUltimateIDs;
         null !== $includeClusteredArticles && $self['includeClusteredArticles'] = $includeClusteredArticles;
         null !== $industries && $self['industries'] = $industries;
         null !== $isMaterial && $self['isMaterial'] = $isMaterial;
@@ -205,6 +205,17 @@ final class Filters implements BaseModel
     }
 
     /**
+     * @param list<string>|null $companyIDs
+     */
+    public function withCompanyIDs(?array $companyIDs): self
+    {
+        $self = clone $this;
+        $self['companyIDs'] = $companyIDs;
+
+        return $self;
+    }
+
+    /**
      * @param list<string>|null $countries
      */
     public function withCountries(?array $countries): self
@@ -225,23 +236,12 @@ final class Filters implements BaseModel
     }
 
     /**
-     * @param list<string>|null $dunsNumbers
+     * @param list<string>|null $globalUltimateIDs
      */
-    public function withDunsNumbers(?array $dunsNumbers): self
+    public function withGlobalUltimateIDs(?array $globalUltimateIDs): self
     {
         $self = clone $this;
-        $self['dunsNumbers'] = $dunsNumbers;
-
-        return $self;
-    }
-
-    /**
-     * @param list<string>|null $globalUltimates
-     */
-    public function withGlobalUltimates(?array $globalUltimates): self
-    {
-        $self = clone $this;
-        $self['globalUltimates'] = $globalUltimates;
+        $self['globalUltimateIDs'] = $globalUltimateIDs;
 
         return $self;
     }
