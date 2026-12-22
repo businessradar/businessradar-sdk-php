@@ -22,6 +22,7 @@ use Businessradar\News\Articles\CategoryTree;
  * @phpstan-type CompanyArticleShape = array{
  *   categories: list<mixed>,
  *   company: Company|CompanyShape,
+ *   viaSubArticle: string|null,
  *   sentiment?: float|null,
  *   snippet?: string|null,
  *   snippetEn?: string|null,
@@ -45,6 +46,9 @@ final class CompanyArticle implements BaseModel
     #[Required]
     public Company $company;
 
+    #[Required('via_sub_article')]
+    public ?string $viaSubArticle;
+
     #[Optional(nullable: true)]
     public ?float $sentiment;
 
@@ -59,13 +63,16 @@ final class CompanyArticle implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * CompanyArticle::with(categories: ..., company: ...)
+     * CompanyArticle::with(categories: ..., company: ..., viaSubArticle: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new CompanyArticle)->withCategories(...)->withCompany(...)
+     * (new CompanyArticle)
+     *   ->withCategories(...)
+     *   ->withCompany(...)
+     *   ->withViaSubArticle(...)
      * ```
      */
     public function __construct()
@@ -84,6 +91,7 @@ final class CompanyArticle implements BaseModel
     public static function with(
         array $categories,
         Company|array $company,
+        ?string $viaSubArticle,
         ?float $sentiment = null,
         ?string $snippet = null,
         ?string $snippetEn = null,
@@ -92,6 +100,7 @@ final class CompanyArticle implements BaseModel
 
         $self['categories'] = $categories;
         $self['company'] = $company;
+        $self['viaSubArticle'] = $viaSubArticle;
 
         null !== $sentiment && $self['sentiment'] = $sentiment;
         null !== $snippet && $self['snippet'] = $snippet;
@@ -123,6 +132,14 @@ final class CompanyArticle implements BaseModel
     {
         $self = clone $this;
         $self['company'] = $company;
+
+        return $self;
+    }
+
+    public function withViaSubArticle(?string $viaSubArticle): self
+    {
+        $self = clone $this;
+        $self['viaSubArticle'] = $viaSubArticle;
 
         return $self;
     }

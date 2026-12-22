@@ -44,6 +44,7 @@ final class AnalyticsService implements AnalyticsContract
      * @param list<string> $dunsNumber filter by one or more 9-digit Dun & Bradstreet Numbers
      * @param list<string> $globalUltimate filter by Global Ultimate DUNS Numbers
      * @param bool $includeClusteredArticles include articles that are part of a cluster (reprints or similar articles)
+     * @param bool $includeClusteredCompanies Beta, may change or be removed. Also return companies that are only linked to a duplicate (clustered) article, once per company. Their `company_articles` entry carries `via_sub_article` with that duplicate's external_id.
      * @param Interval|value-of<Interval> $interval the time interval for aggregation
      * @param bool $isMaterial filter by materiality flag (relevance to business risk)
      * @param list<string> $language Filter by ISO 2-letter Language Codes (e.g., 'en', 'nl').
@@ -71,6 +72,7 @@ final class AnalyticsService implements AnalyticsContract
         ?array $dunsNumber = null,
         ?array $globalUltimate = null,
         bool $includeClusteredArticles = false,
+        bool $includeClusteredCompanies = false,
         Interval|string $interval = 'day',
         ?bool $isMaterial = null,
         ?array $language = null,
@@ -95,6 +97,7 @@ final class AnalyticsService implements AnalyticsContract
                 'dunsNumber' => $dunsNumber,
                 'globalUltimate' => $globalUltimate,
                 'includeClusteredArticles' => $includeClusteredArticles,
+                'includeClusteredCompanies' => $includeClusteredCompanies,
                 'interval' => $interval,
                 'isMaterial' => $isMaterial,
                 'language' => $language,

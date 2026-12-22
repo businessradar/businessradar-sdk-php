@@ -36,6 +36,7 @@ use Businessradar\News\Articles\ArticleListParams\SortingOrder;
  *   dunsNumber?: list<string>|null,
  *   globalUltimate?: list<string>|null,
  *   includeClusteredArticles?: bool|null,
+ *   includeClusteredCompanies?: bool|null,
  *   isMaterial?: bool|null,
  *   language?: list<string>|null,
  *   maxCreationDate?: \DateTimeInterface|null,
@@ -110,6 +111,12 @@ final class ArticleListParams implements BaseModel
      */
     #[Optional]
     public ?bool $includeClusteredArticles;
+
+    /**
+     * Beta, may change or be removed. Also return companies that are only linked to a duplicate (clustered) article, once per company. Their `company_articles` entry carries `via_sub_article` with that duplicate's external_id.
+     */
+    #[Optional]
+    public ?bool $includeClusteredCompanies;
 
     /**
      * Filter by materiality flag (relevance to business risk).
@@ -240,6 +247,7 @@ final class ArticleListParams implements BaseModel
         ?array $dunsNumber = null,
         ?array $globalUltimate = null,
         ?bool $includeClusteredArticles = null,
+        ?bool $includeClusteredCompanies = null,
         ?bool $isMaterial = null,
         ?array $language = null,
         ?\DateTimeInterface $maxCreationDate = null,
@@ -265,6 +273,7 @@ final class ArticleListParams implements BaseModel
         null !== $dunsNumber && $self['dunsNumber'] = $dunsNumber;
         null !== $globalUltimate && $self['globalUltimate'] = $globalUltimate;
         null !== $includeClusteredArticles && $self['includeClusteredArticles'] = $includeClusteredArticles;
+        null !== $includeClusteredCompanies && $self['includeClusteredCompanies'] = $includeClusteredCompanies;
         null !== $isMaterial && $self['isMaterial'] = $isMaterial;
         null !== $language && $self['language'] = $language;
         null !== $maxCreationDate && $self['maxCreationDate'] = $maxCreationDate;
@@ -369,6 +378,18 @@ final class ArticleListParams implements BaseModel
     ): self {
         $self = clone $this;
         $self['includeClusteredArticles'] = $includeClusteredArticles;
+
+        return $self;
+    }
+
+    /**
+     * Beta, may change or be removed. Also return companies that are only linked to a duplicate (clustered) article, once per company. Their `company_articles` entry carries `via_sub_article` with that duplicate's external_id.
+     */
+    public function withIncludeClusteredCompanies(
+        bool $includeClusteredCompanies
+    ): self {
+        $self = clone $this;
+        $self['includeClusteredCompanies'] = $includeClusteredCompanies;
 
         return $self;
     }
