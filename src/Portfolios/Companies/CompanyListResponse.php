@@ -33,7 +33,7 @@ final class CompanyListResponse implements BaseModel
      * ### Company List.
      *
      * Provides a detailed overview of a company, including identification, contact info,
-     * and aggregated news/review metrics.
+     * and aggregated news metrics.
      */
     #[Required]
     public Company $company;
@@ -92,7 +92,7 @@ final class CompanyListResponse implements BaseModel
      * ### Company List.
      *
      * Provides a detailed overview of a company, including identification, contact info,
-     * and aggregated news/review metrics.
+     * and aggregated news metrics.
      *
      * @param Company|CompanyShape $company
      */

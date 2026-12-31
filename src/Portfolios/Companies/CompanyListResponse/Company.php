@@ -14,7 +14,7 @@ use Businessradar\Portfolios\Companies\CompanyListResponse\Company\Country;
  * ### Company List.
  *
  * Provides a detailed overview of a company, including identification, contact info,
- * and aggregated news/review metrics.
+ * and aggregated news metrics.
  *
  * @phpstan-type CompanyShape = array{
  *   country: Country|value-of<Country>,
@@ -368,25 +368,33 @@ final class Company implements BaseModel
     public ?string $linkedinURL;
 
     /**
-     * Amount of publications available.
+     * @deprecated
+     *
+     * Deprecated, always 0
      */
     #[Optional('publication_count')]
     public ?int $publicationCount;
 
     /**
-     * Amount of reports available.
+     * @deprecated
+     *
+     * Deprecated, always 0
      */
     #[Optional('report_count')]
     public ?int $reportCount;
 
     /**
-     * Average review score.
+     * @deprecated
+     *
+     * Deprecated, always null
      */
     #[Optional('review_average_score', nullable: true)]
     public ?float $reviewAverageScore;
 
     /**
-     * Amount of reviews available.
+     * @deprecated
+     *
+     * Deprecated, always 0
      */
     #[Optional('review_count')]
     public ?int $reviewCount;
@@ -908,7 +916,7 @@ final class Company implements BaseModel
     }
 
     /**
-     * Amount of publications available.
+     * Deprecated, always 0.
      */
     public function withPublicationCount(int $publicationCount): self
     {
@@ -919,7 +927,7 @@ final class Company implements BaseModel
     }
 
     /**
-     * Amount of reports available.
+     * Deprecated, always 0.
      */
     public function withReportCount(int $reportCount): self
     {
@@ -930,7 +938,7 @@ final class Company implements BaseModel
     }
 
     /**
-     * Average review score.
+     * Deprecated, always null.
      */
     public function withReviewAverageScore(?float $reviewAverageScore): self
     {
@@ -941,7 +949,7 @@ final class Company implements BaseModel
     }
 
     /**
-     * Amount of reviews available.
+     * Deprecated, always 0.
      */
     public function withReviewCount(int $reviewCount): self
     {

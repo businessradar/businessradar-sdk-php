@@ -20,7 +20,7 @@ use Businessradar\Core\Contracts\BaseModel;
  * This data includes: - Basic info (name, country, website) - Identification (DUNS,
  * external ID, registration numbers) - Industry classifications - Geographical data
  * (address, coordinates) - Social and online presence - Summary metrics (article
- * count, review scores, etc.) - Corporate linkage (global and domestic ultimate)
+ * count, etc.) - Corporate linkage (global and domestic ultimate)
  *
  * @phpstan-import-type IndustryCodeShape from \Businessradar\Companies\IndustryCode
  * @phpstan-import-type RegistrationNumberShape from \Businessradar\Companies\CompanyGetResponse\RegistrationNumber
@@ -429,25 +429,33 @@ final class CompanyGetResponse implements BaseModel
     public ?string $linkedinURL;
 
     /**
-     * Amount of publications available.
+     * @deprecated
+     *
+     * Deprecated, always 0
      */
     #[Optional('publication_count')]
     public ?int $publicationCount;
 
     /**
-     * Amount of reports available.
+     * @deprecated
+     *
+     * Deprecated, always 0
      */
     #[Optional('report_count')]
     public ?int $reportCount;
 
     /**
-     * Average review score.
+     * @deprecated
+     *
+     * Deprecated, always null
      */
     #[Optional('review_average_score', nullable: true)]
     public ?float $reviewAverageScore;
 
     /**
-     * Amount of reviews available.
+     * @deprecated
+     *
+     * Deprecated, always 0
      */
     #[Optional('review_count')]
     public ?int $reviewCount;
@@ -1112,7 +1120,7 @@ final class CompanyGetResponse implements BaseModel
     }
 
     /**
-     * Amount of publications available.
+     * Deprecated, always 0.
      */
     public function withPublicationCount(int $publicationCount): self
     {
@@ -1123,7 +1131,7 @@ final class CompanyGetResponse implements BaseModel
     }
 
     /**
-     * Amount of reports available.
+     * Deprecated, always 0.
      */
     public function withReportCount(int $reportCount): self
     {
@@ -1134,7 +1142,7 @@ final class CompanyGetResponse implements BaseModel
     }
 
     /**
-     * Average review score.
+     * Deprecated, always null.
      */
     public function withReviewAverageScore(?float $reviewAverageScore): self
     {
@@ -1145,7 +1153,7 @@ final class CompanyGetResponse implements BaseModel
     }
 
     /**
-     * Amount of reviews available.
+     * Deprecated, always 0.
      */
     public function withReviewCount(int $reviewCount): self
     {
