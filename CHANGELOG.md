@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.0](https://github.com/businessradar/businessradar-sdk-php/compare/v0.15.0...v0.16.0) (2027-01-01)
+
+
+### Features
+
+* sync API from production ([#57](https://github.com/businessradar/businessradar-sdk-php/issues/57)) ([fa0cd93](https://github.com/businessradar/businessradar-sdk-php/commit/fa0cd933a135f4fa97124f81cd7722589fa10595))
+* sync API from production ([#59](https://github.com/businessradar/businessradar-sdk-php/issues/59)) ([badcc50](https://github.com/businessradar/businessradar-sdk-php/commit/badcc504704a6bcfcea9ffc4c309d9c175bffbff))
+
 ## [0.15.0](https://github.com/businessradar/businessradar-sdk-php/compare/v0.14.0...v0.15.0) (2026-12-22)
 
 
